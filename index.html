@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10251f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Baht Buddy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Baht Buddy · Thailand</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1714;--panel:#172720;--panel2:#20352c;--text:#f2f6f1;--muted:#a9bbb0;--accent:#b8f078;--line:#34483d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#14251e,#0d1714 55%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:520px;margin:0 auto;padding:24px 0 36px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:800}.offline{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 10px}
+h1{font-size:32px;line-height:1.08;margin:0 0 8px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 12px 30px #0002}
+.field-label{font-size:12px;color:var(--muted);margin:0 0 8px;display:block}.amount-row{display:flex;align-items:center;gap:10px;background:#0e1a15;border:1px solid var(--line);border-radius:14px;padding:11px 13px}.currency{font-weight:800;min-width:48px;color:var(--accent)}input{font:inherit;color:var(--text);background:transparent;border:0;outline:0;min-width:0;width:100%;font-size:27px;font-weight:650}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+.swap{display:flex;justify-content:center;margin:-3px 0;position:relative;z-index:1}.swap button{border:1px solid var(--line);background:var(--panel2);color:var(--accent);border-radius:50%;width:42px;height:42px;font-size:20px}
+.result{font-size:13px;color:var(--muted);margin:12px 2px 0}.result strong{color:var(--text)}
+.ratebox{display:flex;align-items:center;justify-content:space-between;gap:12px}.ratebox input{font-size:16px;width:104px;text-align:right;border-bottom:1px solid var(--line);padding:5px}.ratebox small{color:var(--muted)}
+h2{font-size:18px;margin:0 0 14px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick button,.action{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 6px;border-radius:12px;font-weight:650}.quick button:active,.action:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#0e1a15;border:1px solid var(--line);border-radius:14px;padding:12px}.mini label{font-size:12px;color:var(--muted);display:block;margin-bottom:7px}.mini input{font-size:21px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 2px 0}
+footer{color:#82958a;font-size:11px;text-align:center;padding:18px 4px}
+button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="brand">BAHT BUDDY · THAILAND</div><div class="offline" id="status">Ready offline</div></div>
+ <h1>Know what<br>you're spending.</h1>
+ <p class="sub">A pocket currency converter for Thailand. Works offline once saved.</p>
+
+ <section class="card">
+  <label class="field-label" for="eur">YOU HAVE</label>
+  <div class="amount-row"><span class="currency" id="fromCode">EUR €</span><input id="eur" type="number" inputmode="decimal" value="10" step="any"></div>
+  <div class="swap"><button id="swap" aria-label="Swap currencies">⇅</button></div>
+  <label class="field-label" for="thb">THAT'S WORTH</label>
+  <div class="amount-row"><span class="currency" id="toCode">THB ฿</span><input id="thb" type="number" inputmode="decimal" value="359.42" step="any"></div>
+  <p class="result" id="conversion">€10.00 ≈ ฿359.42</p>
+ </section>
+
+ <section class="card">
+  <div class="ratebox">
+   <div><strong>Exchange rate</strong><br><small>Thai baht per 1 euro</small></div>
+   <div><input id="rate" type="number" inputmode="decimal" value="35.942" min="0.000001" step="any" aria-label="Exchange rate"><small> THB / EUR</small></div>
+  </div>
+  <p class="hint">Starting reference rate: 1 EUR = 35.942 THB (1 Jan 2027). Change it to match the rate or card fee you want to use. Your rate is kept on this device.</p>
+ </section>
+
+ <section class="card">
+  <h2>Quick conversions</h2>
+  <div class="quick">
+   <button data-amount="100">฿100</button><button data-amount="500">฿500</button><button data-amount="1000">฿1,000</button><button data-amount="2000">฿2,000</button>
+  </div>
+  <p class="hint">Tap an amount to see its approximate value in euros.</p>
+ </section>
+
+ <section class="card">
+  <h2>Tip & split calculator</h2>
+  <div class="grid">
+   <div class="mini"><label for="bill">Bill (THB ฿)</label><input id="bill" type="number" inputmode="decimal" value="500"></div>
+   <div class="mini"><label for="tip">Tip (%)</label><input id="tip" type="number" inputmode="decimal" value="10"></div>
+   <div class="mini"><label for="people">People</label><input id="people" type="number" inputmode="numeric" value="2" min="1"></div>
+   <div class="mini"><label>Each pays</label><div id="each" style="font-size:21px;font-weight:700;color:var(--accent);padding-top:2px">฿275</div></div>
+  </div>
+  <p class="hint" id="tipdetail">Total with tip: ฿550 · about €15.30</p>
+ </section>
+ <footer>Offline calculations use your saved rate, not a live bank rate. Check your bank or exchange counter before a large transaction.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let direction='eur';
+let rate=Number(localStorage.getItem('bb-rate'))||35.942;
+$('rate').value=rate;
+const fmt=(n,cur)=>new Intl.NumberFormat('en-GB',{style:'currency',currency:cur,maximumFractionDigits:2}).format(Number.isFinite(n)?n:0);
+function convert(source){
+ const r=Number($('rate').value)||rate;
+ if(source==='eur'){const v=Number($('eur').value)||0;$('thb').value=(v*r).toFixed(2);$('conversion').textContent=`${fmt(v,'EUR')} ≈ ${fmt(v*r,'THB')}`;}
+ else {const v=Number($('thb').value)||0;$('eur').value=(v/r).toFixed(2);$('conversion').textContent=`${fmt(v,'THB')} ≈ ${fmt(v/r,'EUR')}`;}
+}
+$('eur').addEventListener('input',()=>{direction='eur';convert('eur')});
+$('thb').addEventListener('input',()=>{direction='thb';convert('thb')});
+$('rate').addEventListener('input',()=>{const v=Number($('rate').value);if(v>0){rate=v;localStorage.setItem('bb-rate',String(v));convert(direction);tipCalc();}});
+$('swap').addEventListener('click',()=>{direction=direction==='eur'?'thb':'eur';$('fromCode').textContent=direction==='eur'?'EUR €':'THB ฿';$('toCode').textContent=direction==='eur'?'THB ฿':'EUR €';convert(direction);});
+document.querySelectorAll('[data-amount]').forEach(b=>b.addEventListener('click',()=>{$('thb').value=b.dataset.amount;direction='thb';$('fromCode').textContent='THB ฿';$('toCode').textContent='EUR €';convert('thb');}));
+function tipCalc(){const bill=Math.max(0,Number($('bill').value)||0),tip=Math.max(0,Number($('tip').value)||0),people=Math.max(1,Math.floor(Number($('people').value)||1)),total=bill*(1+tip/100),each=total/people;$('each').textContent=fmt(each,'THB');$('tipdetail').textContent=`Total with tip: ${fmt(total,'THB')} · about ${fmt(total/(Number($('rate').value)||rate),'EUR')}`;}
+['bill','tip','people'].forEach(id=>$(id).addEventListener('input',tipCalc));
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>{$('status').textContent='Offline ready'}).catch(()=>{$('status').textContent='Browser mode'}));}
+convert('eur');tipCalc();
+</script>
+</body></html>
